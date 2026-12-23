@@ -451,6 +451,14 @@ class FunctionalTests(testtools.TestCase):
         self.check_example(example_file, expect)
         self.check_metrics(example_file, expect_stats)
 
+    def test_async_function_defs(self):
+        """Test that FunctionDef checks also run on async functions."""
+        expect = {
+            "SEVERITY": {"UNDEFINED": 0, "LOW": 2, "MEDIUM": 2, "HIGH": 0},
+            "CONFIDENCE": {"UNDEFINED": 0, "LOW": 0, "MEDIUM": 4, "HIGH": 0},
+        }
+        self.check_example("async-functions.py", expect)
+
     def test_ssl_insecure_version(self):
         """Test for insecure SSL protocol versions."""
         expect = {
